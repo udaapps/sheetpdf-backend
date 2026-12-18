@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+﻿import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { getSupabaseAdmin } from '../../../lib/quota';
 
@@ -35,6 +35,7 @@ export async function POST(req: NextRequest) {
     if (!email) return NextResponse.json({ received: true });
 
     const supabase = getSupabaseAdmin();
+  if (!supabase) return NextResponse.json({ error: 'Supabase not configured' }, { status: 500 });
     if (eventType === 'subscription.activated' || eventType === 'transaction.completed') {
       await supabase.from('sheetpdf_users_quota').upsert({
         email,
